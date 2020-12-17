@@ -1,5 +1,3 @@
-# Software and dependencies 
-
 VaLiAnT is implemented as a standalone executable Python package with a command line interface. 
 
 The software can be run in a Python virtual environment or in a Docker or Singularity container. 
