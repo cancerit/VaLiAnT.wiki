@@ -34,4 +34,4 @@ targeton_3: (), (r2_ mutators), (r3_ mutators)
 
 
 
-Figure: tiling of targetons for SGE of long exon (>300nt). The exon and flanking sequence is shown in black. Targetons are shown in grey, region 1 and region 3 in blue and region 2 ranges in red, sgRNAs to perform SGE with each targeton are shown in yellow. Inframe overlapping sequence within CDS is highlighted. 
+_Tiling of targetons for SGE of long exon (>300nt). The exon and flanking sequence is shown in black. Targetons are shown in grey, region 1 and region 3 in blue and region 2 ranges in red, sgRNAs to perform SGE with each targeton are shown in yellow. Inframe overlapping sequence within CDS is highlighted. _
