@@ -1,0 +1,13 @@
+In order to demonstrate the utility of the cDNA library generation feature of VaLiAnT we have designed a DMS library suitable for conditional expression of BRCA1 with saturation of coding sequence variants. All steps are in silico. We took the canonical BRCA1 transcript (ENST00000357654.9) and extracted the 5592bp CDS (coding sequence), that encodes for protein NP_009225.1. A total of 22 exons are present. This CDS was inserted into pCW57.1 (addgene #41393) downstream of a Tetracycline Response Element (TRE) promoter (by in silico digestion of pCW57.1 with SalI and NehI), to enable hypothetical inducible expression of variant harbouring cDNA by doxycycline treatment after transduction.
+
+40 targetons between 132-237bp in length were designed to cover the 22 exons of NP_009225.1. CDS ranges – defined by `r2_start` and `r2_end` in the cDNA targeton file – were between 81-195bp and were selected to the cover all CDS sequence. Targetons and r2 ranges were tiled over larger exons such that some sequence between the two ranges overlaps (see [Tiling targetons over long exonic regions](https://github.com/cancerit/VaLiAnT/wiki/Advanced-usage#tiling-targetons-over-long-exonic-regions)).
+
+The following mutator functions were run for each targeton: `snv`, `1del`, `snvre`, `ala`, `stop`, `inframe`, `aa`.
+
+The number of unique sequences generated in each library ranged from 858 to 2092, with an average of ~1600 nucleotides. The total number of variants to cover all of the CDS and making up the final concatenated library (‘merged_BRCA1_CDS_libraries.csv’) is 62,754. The following unix command was used to combine independent targeton libraries (unique sequences) into one library ready for submission to a commercial synthesis platform:
+
+```sh
+awk '(NR == 1) || (FNR > 1)' *.csv > merged_BRCA1_CDS_libraries.csv
+```
+
+`targeton_start` is 21bp upstream of `r2_start` and `targeton_end` 21bp bp downstream of `r2_end`, such that 21bp at the 5’ and 3’ end of the targetons are not subject to mutator functions. This allows for primer binding to amplify and clone specific targetons from a synthesised oligonucleotide pool. The reverse complement of these primers would then be used to linearize the unmutated CDS containing pCW57.1 construct and the variant-harbouring oligonucleotide amplicons inserted into the expression plasmid by DNA assembly and E. coli transformed en masse; plasmid purified could then be analysed and used in downstream DMS studies. The make up the final library to study the whole CDS, the process would be repeated by tiling across the length of the CDS, plasmid pooled and then transduced into cells for downstream selection and assay.
