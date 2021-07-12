@@ -66,7 +66,7 @@ The pegRNA_a RTT library contains 454 unique sequences, and the pegRNA_b 483. Se
 
 Input and output files together with command line script are available [here](https://github.com/cancerit/VaLiAnT/tree/main/examples/sge_prime_editing).
 
-![pegRNA](https://github.com/cancerit/VaLiAnT/blob/release/2.0.0/examples/images/wiki/peg_rna.png)
+![pegRNA](https://github.com/cancerit/VaLiAnT/blob/main/examples/images/wiki/peg_rna.png)
 
 **pegRNA design schematic**: pegRNAs are constructed in three major segments; the 5'-append, the variant containing RTT and the 3'-append (grey annotation segments). Nucleotides are shown in black with PAM/protospacer protection edits in red font and the Cas9 nickase site in blue font.
 
