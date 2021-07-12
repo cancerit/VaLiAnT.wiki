@@ -65,3 +65,9 @@ AmpR   5' gcggcccaagcttaaa-[AAAA]-[AGTCTGGAGTTG] 3'
 The pegRNA_a RTT library contains 454 unique sequences, and the pegRNA_b 483. Sequences longer than 250bp were excluded using the `max-length` feature.
 
 Input and output files together with command line script are available [here](https://github.com/cancerit/VaLiAnT/tree/main/examples/sge_prime_editing).
+
+![pegRNA](https://github.com/cancerit/VaLiAnT/blob/release/2.0.0/examples/images/wiki/peg_rna.png)
+
+**pegRNA design schematic**: pegRNAs are constructed in three major segments; the 5'-append, the variant containing RTT and the 3'-append (grey annotation segments). Nucleotides are shown in black with PAM/protospacer protection edits in red font and the Cas9 nickase site in blue font.
+
+The RTT is a targeton that is split into r1 and r2 regions for pegRNA_a and r2 and r3 regions for pegRNA_b (r1 and r3 (blue) are flanking intron and r2 is CDS (red)). The RTT is the ‘antisense’ orientation for pegRNA_a as the sgRNA sequence is ‘sense’ and the converse for pegRNA_b (therefore ‘revcomp-minus-strand’ feature would be run for pegRNA_b but not pegRNA_a). The Primer Binding Site (PBS, dark green) is the reverse complement of the spacer sequence (orange), the RTT/PBS region which overlaps the sgRNA binding site is shown by the sgRNA_ex_a/b (yellow) annotations. P5 and P7 sequences for generic amplification are highlighted in light blue. Primers (amp_f/r) for the amplification of the library from an oligonucleotide pool are shown in light green. Type IIS (e.g. BsaI) restriction enzyme cohesive ends for Golden Gate assembly (for subsequent downstream cloning into an expression vector) are highlighted in pink, the restriction enzyme recognition sites can be appended by PCR using AmpF and AmpR – this sequence could also be used for Gibson Assembly. The generic pegRNA scaffold sequence is annotated in white.
