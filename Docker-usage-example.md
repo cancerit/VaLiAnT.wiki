@@ -7,7 +7,7 @@ VALIANT_DOCKER_IMAGE="quay.io/wtsicgp/valiant:${VERSION}"
 docker pull ${VALIANT_DOCKER_IMAGE}
 ```
 
-Run the cDNA example with the Docker image:
+Run the [cDNA example](https://github.com/cancerit/VaLiAnT/tree/main/examples/cdna) with the Docker image (from `examples/cdna`):
 
 ```sh
 # Set absolute paths to local directories
