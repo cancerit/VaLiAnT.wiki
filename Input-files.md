@@ -1,4 +1,6 @@
-Input files can be considered either a parameter input file or a reference input file depending on the information they contain. 
+Input files can be considered either a parameter input file or a reference input file depending on the information they contain.
+
+Here we describe the inputs required to generate SGE libraries. For the file formats required by cDNA DMS, see [here](../cDNA-DMS-file-formats).
 
 ## Parameter input files 
 
