@@ -8,7 +8,7 @@ Contain user-defined information, with fields populated by the user.
 * PAM protection VCF file (VCF, _optional_)  
 * VCF manifest file (CSV, _optional_)  
 
-Example tables are shown in the [README](README.md) and also the [BRCA1 library example](examples/README.md). 
+Example tables are shown in the [README](https://github.com/cancerit/VaLiAnT/tree/main/README.md) and also the [BRCA1 library example](https://github.com/cancerit/VaLiAnT/tree/main/examples/README.md). 
 
 ## Reference input files 
 
