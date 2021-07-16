@@ -11,7 +11,7 @@ Output files are either targeton-specific or execution-specific.
 * variant file (VCF)
 * unique oligonucleotides file (CSV)
 
-Output data are outlined terms of `Field`, `Format` and `Description` in the [VaLiAnT README](README.md) and examples of each file can be seen in the [BRCA1 example](examples/README.md). 
+Output data are outlined terms of `Field`, `Format` and `Description` in the [VaLiAnT README](https://github.com/cancerit/VaLiAnT/blob/main/README.md) and examples of each file can be seen in the [BRCA1 example](https://github.com/cancerit/VaLiAnT/blob/main/examples/README.md). 
 
 ### Reference sequence retrieval quality check file
 
