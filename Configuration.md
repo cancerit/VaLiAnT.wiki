@@ -16,7 +16,7 @@ Arguments and optional functions are configured on the command line.
 
 **Optional arguments:**
 
-Optional functions that VaLiAnT can run are listed in the [README](README.md). For options with a flag format, typing the option into the command line execution script will run the function. Options that require additional information to run are:
+Optional functions that VaLiAnT can run are listed in the [README](https://github.com/cancerit/VaLiAnT/tree/main/README.md). For options with a flag format, typing the option into the command line execution script will run the function. Options that require additional information to run are:
 
 * `--codon-table [PATH to CSV codon table]`   
   This option only needs to be stated if a codon table other than the default is required.
