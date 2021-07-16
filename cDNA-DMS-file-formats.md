@@ -1,0 +1,17 @@
+In order to create Deep Mutational Scanning libraries for cDNA cassette expression, the ‘cdna’ function of VaLiAnT can be used. CDS-specific functions can be run on CDS sequence supplied by the user to generate variant libraries for cloning into expression vectors.
+
+## Input files
+
+The ‘cdna’ feature requires a sequence input file created by the user. This is in the form of a multi-FASTA file containing the desired CDS reference sequence to mutate. For a typical CDS cassette experiment the input multi-FASTA file might contain the desired CDS sequence within an expression vector, with the whole plasmid sequence entered. The multi-FASTA file will be indexed to produce a ‘.fai’ file in the working directory when the software is run.
+
+Two tab-separated (.tsv) files are required to define the parameters for cDNA library generation, with sequence extracted from the multi-FASTA file.
+
+The cDNA annotation file has five columns. Each row is used to define parameters for a differentv FASTA sequence listed in the multi-FASTA input sequence file. The `seq_id` field describes the name of the fasta sequence of interest. `gene_id` and `transcript_id` are user-defined and used to annotated each generated sequence with appropriate identifiers. `cds_start` and `cds_end` define the first and last nucleotide of the coding sequence respectively, coordinates are 1-based and are relative within FASTA sequence (as opposed to genomic coordinates used for SGE design).
+
+The cDNA targeton file has six columns. Each row defines parameters for a different targeton. The `seq_id` field attributes a fasta sequence for a targeton from the multi-FASTA reference sequence input file. All coordinates are relative to the reference sequence in the multi-FASTA file, such that the first nucleotide coordinate is ‘1’. `targeton_start` and `targeton_end` define the relative coordinate range for a targeton. `r2_start` and `r2_end` define an inframe coding sequence range to be modified by mutator functions. The `action_vector` column defines the mutator functions. Targeton range not within the r2 range is not subject to mutation to allow for cloning adapter sequence to be maintained.
+
+All mutator functions except ‘custom vcf’ (clinvar, gnomad etc) are currently supported. PAM-protection (to give fixed nucleotide changes that are Cas9-sgRNA refractory) is not supported for cDNA as this is a feature that is unlikely to be required cassette expression studies.
+
+## Output files
+
+Two output files are generated for each targeton (an additional ‘excluded’ file is produced if the `max-length` feature is set and sequences exceed the defined length threshold). As with VaLiAnT for SGE, the ‘_unique’ file contains only unique sequences for a targeton, with duplicated sequences resulting from separate mutator function events removed. This file can be submitted for oligonucleotide synthesis. The ‘_meta’ output file contains all generated oligonucleotide sequences. `src_type` will show ‘cdna’ as the sequence source type (as opposed to ‘ref’ (reference genome) for SGE library generation). `ref_strand`, `pam_seq`, `vcf_alias` and `vcf_var_id` will not be populated for cDNA output, these are features that are currently only supported for SGE libraries.
